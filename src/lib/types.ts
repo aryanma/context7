@@ -18,5 +18,11 @@ export interface SearchResponse {
   results: SearchResult[];
 }
 
-// Version state is still needed for validating search results
 export type DocumentState = "initial" | "finalized" | "error" | "delete";
+
+export interface Context7ToolArgs {
+  libraryName?: string;
+  context7CompatibleLibraryID?: string;
+  topic?: string;
+  tokens?: number;
+}

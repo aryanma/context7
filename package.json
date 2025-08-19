@@ -4,11 +4,16 @@
   "description": "MCP server for Context7",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "tsc && chmod 755 dist/index.js",
+    "build": "tsc && shx chmod +x dist/*.js",
+    "prepare": "npm run build",
+    "watch": "tsc --watch",
+    "start": "node dist/index.js",
+    "start:stdio": "node dist/index.js --stdio",
+    "dev": "tsc && node dist/index.js",
+    "dev:stdio": "tsc && node dist/index.js --stdio",
     "format": "prettier --write .",
     "lint": "eslint \"**/*.{js,ts,tsx}\" --fix",
     "lint:check": "eslint \"**/*.{js,ts,tsx}\"",
-    "start": "node dist/index.js --transport http",
     "pack-dxt": "bun install && bun run build && rm -rf node_modules && bun install --production && mv dxt/.dxtignore .dxtignore && mv dxt/manifest.json manifest.json && dxt validate manifest.json && dxt pack . dxt/context7.dxt && mv manifest.json dxt/manifest.json && mv .dxtignore dxt/.dxtignore && bun install"
   },
   "repository": {
@@ -23,6 +28,7 @@
   "author": "abdush",
   "license": "MIT",
   "type": "module",
+  "main": "dist/index.js",
   "bin": {
     "context7-mcp": "dist/index.js"
   },
@@ -34,8 +40,8 @@
   },
   "homepage": "https://github.com/upstash/context7#readme",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.13.2",
-    "commander": "^14.0.0",
+    "@modelcontextprotocol/sdk": "^1.17.3",
+    "dotenv": "^16.4.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -46,6 +52,7 @@
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.5",
     "prettier": "^3.5.3",
+    "shx": "^0.3.4",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.28.0"
   }
